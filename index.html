@@ -268,13 +268,12 @@ dialog::backdrop{background:rgba(6,14,26,.7)}
     <div id="whoBox" hidden>
       <h2>اختر اسمك</h2>
       <div class="who" id="who"></div>
-      <button class="btn alt full" type="button" id="addNew"><svg aria-hidden="true"><use href="#i-plus"/></svg>طالب جديد</button>
+      <button class="btn alt full" type="button" id="addNew"><svg aria-hidden="true"><use href="#i-plus"/></svg><span id="addT">طالب جديد</span></button>
     </div>
     <form id="codeBox" hidden>
       <label for="code">رمز الطالب</label>
       <input id="code" type="text" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="٣ أرقام من معلمك" enterkeyhint="go">
       <button class="btn full" type="submit" id="codeGo">ادخل</button>
-      <button class="lnk" type="button" id="noCode">ليس عندي رمز</button>
     </form>
     <form id="newBox">
       <label for="sname">اسم الطالب</label>
@@ -572,7 +571,7 @@ if(API){addEventListener("online",syncAll);setInterval(()=>db.plans.forEach(p=>p
 
 /* ---------- التنقل ---------- */
 const blank=n=>({name:n||"",mode:"juz",juz:[],segs:[],by:"pages",ppd:3,days:14,rounds:1,sk:"today",date:"",desc:true,edit:null});
-let st={view:"home",id:null,tab:"today",step:0,dr:blank(),add:false,local:false};
+let st={view:"home",id:null,tab:"today",step:0,dr:blank(),add:false};
 const cur=()=>db.plans.find(p=>p.id===st.id);
 function show(focus){["Home","Wiz","Plan","Teach"].forEach(v=>$("v"+v).hidden=v.toLowerCase()!==st.view);
   ({home,wiz,plan,teach})[st.view]();
@@ -588,15 +587,14 @@ document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if
 
 /* ---------- الدخول ---------- */
 function home(){const has=db.plans.length>0;
-  $("whoBox").hidden=!has||st.add;const ask=!has||st.add,c=API&&!st.local;$("codeBox").hidden=!ask||!c;$("newBox").hidden=!ask||!!c;
+  $("whoBox").hidden=!has||st.add;const ask=!has||st.add,c=!!API;$("codeBox").hidden=!ask||!c;$("newBox").hidden=!ask||c;if(c)$("addT").textContent="دخول برمز آخر";
   $("who").innerHTML=db.plans.map(p=>{const s=stat(p);
     const m=s.done===s.total?"أتم الخطة":s.t!==null&&s.t<0?`تبدأ ${fmt(dateOf(p,0))}`:s.on?(p.done[s.t]?"أنجز ورد اليوم":"ورد اليوم باقٍ"):"له أوراد باقية";
     return`<button type="button" data-id="${esc(p.id)}"><b>${esc(p.name||"خطتي")}</b><span>${esc(p.label)}، ${m}</span><svg aria-hidden="true"><use href="#i-go"/></svg><div class="bar"><i style="width:${s.done/s.total*100}%"></i></div></button>`}).join("")}
 $("who").onclick=e=>{const b=e.target.closest("[data-id]");if(b){db.last=b.dataset.id;store();go({view:"plan",id:b.dataset.id,tab:"today"});pull(cur())}};
 $("codeBox").onsubmit=e=>{e.preventDefault();enter($("code").value)};
-$("noCode").onclick=()=>{st.local=true;show();$("sname").focus()};
 $("toTeach").onclick=()=>go({view:"teach"});
-$("addNew").onclick=()=>{st.add=true;st.local=false;show();$(API?"code":"sname").focus()};
+$("addNew").onclick=()=>{st.add=true;show();$(API?"code":"sname").focus()};
 $("newBox").onsubmit=e=>{e.preventDefault();const n=$("sname").value.trim().slice(0,40);
   if(n&&db.plans.some(p=>p.name===n)){toast(`عند ${n} خطة محفوظة، اخترها من القائمة أو اكتب اسمًا آخر.`);st.add=false;show();return}
   $("sname").value="";go({view:"wiz",step:0,add:false,dr:blank(n)})};
