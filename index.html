@@ -7,7 +7,7 @@
 <meta name="claude:search" content="حاسبة مراجعة للقرآن الكريم لطلاب الحلقات. يدخل الطالب باسمه، ويحدد محفوظه من شبكة الأجزاء أو من قائمة سور فيها بحث، ثم عدد صفحات اليوم أو عدد الأيام، فتقسم الصفحات على الأيام وتعرض ورد اليوم وجدولًا يعلّم عليه. تحفظ أكثر من طالب في الجهاز نفسه، وتعيد توزيع الأوراد الفائتة. تصميم كحلي ببيج مع صورة مصحف على حامله. تسمى أيضًا جدول مراجعة المحفوظ أو خطة تثبيت الحفظ. فيها صفحة للمعلم يتابع منها إنجاز طلابه.">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta property="og:title" content="حاسبة المراجعة"><meta property="og:description" content="حدد محفوظك، ونقسم لك المراجعة وردًا لكل يوم.">
+<meta property="og:title" content="حاسبة المراجعة"><meta property="og:description" content="ورد مراجعة لكل يوم، بمتابعة المعلم.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/jspdf/; connect-src https://fsxoimzvqioxdrausdat.supabase.co; base-uri 'none'; form-action 'none'">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -262,7 +262,7 @@ dialog::backdrop{background:rgba(6,14,26,.7)}
   <div class="intro">
     <img class="logo" id="logo" src="data:image/png;base64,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" alt="جامع الراجحي - شركة المنارة المتقدمة - القصيم">
     <h1>حاسبة المراجعة</h1>
-    <p>حدد محفوظك وأيامك، ونقسم لك المراجعة وردًا لكل يوم.</p>
+    <p id="lead">حدد محفوظك وأيامك، ونقسم لك المراجعة وردًا لكل يوم.</p>
   </div>
   <div class="card entry">
     <div id="whoBox" hidden>
@@ -274,6 +274,7 @@ dialog::backdrop{background:rgba(6,14,26,.7)}
       <label for="code">رمز الطالب</label>
       <input id="code" type="text" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="٣ أرقام من معلمك" enterkeyhint="go">
       <button class="btn full" type="submit" id="codeGo">ادخل</button>
+      <p class="demo" id="codeMsg" role="status" style="margin:14px 0 0" hidden></p>
     </form>
     <form id="newBox">
       <label for="sname">اسم الطالب</label>
@@ -291,7 +292,7 @@ dialog::backdrop{background:rgba(6,14,26,.7)}
   </div>
 
   <section id="w0">
-    <div class="head"><h2 tabindex="-1">ما محفوظك؟</h2><p>اضغط كل ما تحفظه، ولو كان متفرقًا.</p></div>
+    <div class="head"><h2 tabindex="-1" id="w0H">ما محفوظك؟</h2><p id="w0P">اضغط كل ما تحفظه، ولو كان متفرقًا.</p></div>
     <div class="card">
       <div class="seg" role="group" aria-label="طريقة تحديد المحفوظ">
         <button type="button" id="mJuz" aria-pressed="true">بالأجزاء</button>
@@ -309,7 +310,7 @@ dialog::backdrop{background:rgba(6,14,26,.7)}
   </section>
 
   <section id="w1" hidden>
-    <div class="head"><h2 tabindex="-1">كم تراجع في اليوم؟</h2><p id="w1P"></p></div>
+    <div class="head"><h2 tabindex="-1" id="w1H">كم تراجع في اليوم؟</h2><p id="w1P"></p></div>
     <div class="card">
       <div class="seg" id="bySeg" role="group" aria-label="طريقة التقسيم">
         <button type="button" data-k="pages">أحدد الصفحات</button><button type="button" data-k="days">أحدد الأيام</button>
@@ -349,7 +350,7 @@ dialog::backdrop{background:rgba(6,14,26,.7)}
   </section>
 
   <section id="w2" hidden>
-    <div class="head"><h2 tabindex="-1">من أين تبدأ؟</h2></div>
+    <div class="head"><h2 tabindex="-1" id="w2H">من أين تبدأ؟</h2></div>
     <div class="card">
       <div class="field"><div class="opts" id="opts" role="radiogroup" aria-label="ترتيب المراجعة"></div></div>
       <div class="field" id="nameField" hidden><label for="ename">اسم الطالب</label><input id="ename" type="text" autocomplete="off" maxlength="40"></div>
@@ -545,8 +546,8 @@ function put(p){const i=db.plans.findIndex(x=>x.id===p.id);i<0?db.plans.push(p):
 const adopt=(id,code,r)=>{const n=clean(r.plan);if(n)put({...n,name:String(r.name||n.name).slice(0,40),id,code,base:r.at,dirty:false});return n};
 async function push(p){if(!API||!p.code)return;p.dirty=true;store();const id=p.id;if(busy.has(id)){again.add(id);return}
   busy.add(id);again.delete(id);
-  try{const{code,base,dirty,lost,id:_,...body}=p,r=await rpc("student_save",{p_code:code,p_plan:body,p_base:base||null}),q=byId(id);
-    if(!q){}else if(r.conflict){if(adopt(id,code,r))toast("تغيرت خطتك من جهاز آخر، فعرضنا آخر نسخة.")}
+  try{const r=await rpc("student_save",{p_code:p.code,p_plan:{done:p.done,time:p.time},p_base:p.base||null}),q=byId(id);
+    if(!q){}else if(r.conflict){if(adopt(id,p.code,r))toast("تغيرت خطتك، فعرضنا آخر نسخة.")}
     else if(r.at){q.base=r.at;q.lost=false;if(!again.has(id))q.dirty=false}
     else if(r.error==="bad_code")q.lost=true}catch(e){again.delete(id)}
   store();busy.delete(id);if(again.has(id)){const q=byId(id);if(q)push(q)}
@@ -564,7 +565,7 @@ async function enter(v,sure){const code=String(v).replace(/[٠-٩]/g,c=>"٠١٢�
     into(r,old,id,code)}
   catch(e){const old=byId(id);if(old)go({view:"plan",id,tab:"today",add:false});else toast("تعذر الاتصال. تأكد من الإنترنت ثم حاول.")}
   finally{b.removeAttribute("aria-disabled")}}
-function into(r,old,id,code){$("code").value="";if(old?.dirty){push(old)}else if(!adopt(id,code,r)){go({view:"wiz",step:0,add:false,dr:{...blank(String(r.name||"").slice(0,40)),code,base:r.at||null}});return}
+function into(r,old,id,code){$("code").value="";if(old?.dirty){push(old)}else if(!adopt(id,code,r)){go({view:"home",add:true});$("code").value=code;$("codeMsg").textContent=`أهلًا ${String(r.name||"").slice(0,40)}، لم يضع معلمك خطتك بعد. ادخل بالرمز نفسه لاحقًا.`;$("codeMsg").hidden=false;return}
   db.last=id;store();go({view:"plan",id,tab:"today",add:false})}
 const syncAll=()=>db.plans.forEach(p=>p.code&&(p.dirty||p.id===st.id)&&pull(p));
 if(API){addEventListener("online",syncAll);setInterval(()=>db.plans.forEach(p=>p.dirty&&push(p)),3e4)}
@@ -587,11 +588,12 @@ document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if
 
 /* ---------- الدخول ---------- */
 function home(){const has=db.plans.length>0;
-  $("whoBox").hidden=!has||st.add;const ask=!has||st.add,c=!!API;$("codeBox").hidden=!ask||!c;$("newBox").hidden=!ask||c;if(c)$("addT").textContent="دخول برمز آخر";
+  $("whoBox").hidden=!has||st.add;const ask=!has||st.add,c=!!API;$("codeBox").hidden=!ask||!c;$("newBox").hidden=!ask||c;$("codeMsg").hidden=true;if(c){$("addT").textContent="دخول برمز آخر";$("lead").textContent="معلمك يضع خطتك، وأنت تراجع وردك وتعلّم عليه كل يوم."}
   $("who").innerHTML=db.plans.map(p=>{const s=stat(p);
     const m=s.done===s.total?"أتم الخطة":s.t!==null&&s.t<0?`تبدأ ${fmt(dateOf(p,0))}`:s.on?(p.done[s.t]?"أنجز ورد اليوم":"ورد اليوم باقٍ"):"له أوراد باقية";
     return`<button type="button" data-id="${esc(p.id)}"><b>${esc(p.name||"خطتي")}</b><span>${esc(p.label)}، ${m}</span><svg aria-hidden="true"><use href="#i-go"/></svg><div class="bar"><i style="width:${s.done/s.total*100}%"></i></div></button>`}).join("")}
 $("who").onclick=e=>{const b=e.target.closest("[data-id]");if(b){db.last=b.dataset.id;store();go({view:"plan",id:b.dataset.id,tab:"today"});pull(cur())}};
+$("code").oninput=()=>{$("codeMsg").hidden=true};
 $("codeBox").onsubmit=e=>{e.preventDefault();enter($("code").value)};
 $("toTeach").onclick=()=>go({view:"teach"});
 $("addNew").onclick=()=>{st.add=true;show();$(API?"code":"sname").focus()};
@@ -608,8 +610,12 @@ $("juz").innerHTML=span(1,30).map(j=>`<button type="button" data-j="${j}" aria-l
 $("dChips").innerHTML=[7,10,14,21,30].map(n=>`<button type="button" data-n="${n}">${daysT(n)}</button>`).join("");
 const PPD=[.5,1,2,5,10];$("pChips").innerHTML=PPD.map(n=>`<button type="button" data-n="${n}" aria-label="${amt(n)}">${n<1?"نصف":N(n)}</button>`).join("");
 const press=(el,on)=>el.setAttribute("aria-pressed",on);
-const startOf=d=>d.sk==="date"&&d.date?d.date:iso(new Date(today().getTime()+(d.sk==="tomorrow"?36e5*26:0)));
-function wiz(){const d=st.dr,c=calc(d),ok=c.P>0;
+const sig=p=>JSON.stringify([p.ranges,p.D,p.R,p.desc,p.by==="pages"?p.ppd:0]);
+/* تعديل المعلم: إذا تغيّرت الخطة نفسها وكان أول يوم قد مضى، تبدأ من اليوم حتى لا يظهر الطالب متأخرًا */
+const keeps=d=>!!d.old&&!d.again&&sig(d.old)===sig(make(d)),shift=d=>!!d.old&&d.sk==="date"&&d.date===d.old.start&&d.date<iso(today())&&!keeps(d);
+const startOf=d=>shift(d)?iso(today()):d.sk==="date"&&d.date?d.date:iso(new Date(today().getTime()+(d.sk==="tomorrow"?36e5*26:0)));
+function wiz(){const d=st.dr,c=calc(d),ok=c.P>0,he=!!d.sid;
+  if(he){$("w0H").textContent=`ما محفوظ ${d.name}؟`;$("w0P").textContent="اضغط كل ما يحفظه، ولو كان متفرقًا.";$("w1H").textContent=`كم يراجع ${d.name} في اليوم؟`;$("lRounds").textContent="كم مرة يراجع محفوظه كله؟";$("w2H").textContent=`من أين يبدأ ${d.name}؟`}
   [0,1,2].forEach(i=>{$("w"+i).hidden=i!==st.step;$("wBars").children[i].className=i<=st.step?"on":""});
   $("wBars").setAttribute("aria-label",`الخطوة ${N(st.step+1)} من ${N(3)}`);
   press($("mJuz"),d.mode==="juz");press($("mSura"),d.mode==="sura");$("juzBox").hidden=d.mode!=="juz";$("suraBox").hidden=d.mode!=="sura";
@@ -620,17 +626,17 @@ function wiz(){const d=st.dr,c=calc(d),ok=c.P>0;
   const pg=d.by==="pages",D=ok?need(d,c.P):0;
   [...$("bySeg").children].forEach(b=>press(b,b.dataset.k===d.by));$("byPages").hidden=!pg;$("byDays").hidden=pg;
   $("ppd").textContent=amt(d.ppd);[...$("pChips").children].forEach(b=>press(b,+b.dataset.n===d.ppd));
-  $("w1P").textContent=!ok?"":D>MAX?`بهذا المقدار تحتاج ${daysT(D)}، والحد ${daysT(MAX)}. زد الصفحات.`:`تنتهي بعد ${daysT(D)}، ${fmt(dateOf({start:startOf(d)},D-1))}.`;
+  $("w1P").textContent=!ok?"":D>MAX?`بهذا المقدار ${he?"يحتاج":"تحتاج"} ${daysT(D)}، والحد ${daysT(MAX)}. زد الصفحات.`:`${shift(d)?"تبدأ من جديد اليوم، و":""}تنتهي بعد ${daysT(D)}، ${fmt(dateOf({start:startOf(d)},D-1))}.`;
   if(document.activeElement!==$("days"))$("days").value=N(d.days);
   [...$("dChips").children].forEach(b=>press(b,+b.dataset.n===d.days));
   [...$("startSeg").children].forEach(b=>press(b,b.dataset.k===d.sk));$("start").hidden=d.sk!=="date";$("start").value=d.date;
   [...$("roundSeg").children].forEach(b=>press(b,+b.dataset.k===d.rounds));
-  if(st.step===2&&ok&&D<=MAX){$("opts").innerHTML=[[true,"من آخر محفوظك"],[false,"من أول محفوظك"]].map(([v,t])=>{const m=make(d,v),x=txt(m,0);return`<button type="button" role="radio" aria-checked="${v===d.desc}" data-v="${v}"><i></i><b>${t}</b><span>اليوم الأول: ${x.t}</span><span>${x.s}</span></button>`}).join("");
+  if(st.step===2&&ok&&D<=MAX){$("opts").innerHTML=[[true,he?"من آخر محفوظه":"من آخر محفوظك"],[false,he?"من أول محفوظه":"من أول محفوظك"]].map(([v,t])=>{const m=make(d,v),x=txt(m,0);return`<button type="button" role="radio" aria-checked="${v===d.desc}" data-v="${v}"><i></i><b>${t}</b><span>اليوم الأول: ${x.t}</span><span>${x.s}</span></button>`}).join("");
     $("nameField").hidden=!d.edit||!!d.code;if(document.activeElement!==$("ename"))$("ename").value=d.name}
   const avg=Math.round(c.P*d.rounds/(D||1)*10)/10,per=pg?`${amt(d.ppd)} في اليوم`:`${avg<1?"أقل من صفحة":"نحو "+(Number.isInteger(avg)?pagesT(avg):N(avg)+" "+(avg>2&&avg<11?"صفحات":"صفحة"))} في اليوم`;
   $("fT").textContent=!ok?"لم تحدد شيئًا بعد":st.step?per:pagesT(c.P);
   $("fS").textContent=ok?(st.step?`${pagesT(c.P)}${d.rounds>1?(d.rounds===2?" مرتين":" ثلاث مرات"):""} على ${daysT(D)}`:c.label):"";
-  $("wNext").setAttribute("aria-disabled",!ok||st.step>0&&D>MAX);$("wNext").textContent=st.step<2?"التالي":d.edit&&!d.again?"حفظ التعديل":"اعتمد الخطة"}
+  $("wNext").setAttribute("aria-disabled",!ok||st.step>0&&D>MAX);$("wNext").textContent=st.step<2?"التالي":he?"احفظ الخطة":d.edit&&!d.again?"حفظ التعديل":"اعتمد الخطة"}
 $("mJuz").onclick=()=>{st.dr.mode="juz";wiz()};
 $("mSura").onclick=()=>{st.dr.mode="sura";wiz()};
 $("pre").onclick=e=>{const b=e.target.closest("button");if(!b)return;const p=PRE[b.dataset.i],s=span(p[1],p[2]);st.dr.juz=same(st.dr.juz,s)?[]:s;wiz()};
@@ -650,13 +656,19 @@ $("start").onchange=()=>{st.dr.date=$("start").value||iso(today());wiz()};
 $("roundSeg").onclick=e=>{const b=e.target.closest("button");if(b){st.dr.rounds=+b.dataset.k;wiz()}};
 $("opts").onclick=e=>{const b=e.target.closest("button");if(b){st.dr.desc=b.dataset.v==="true";wiz();$("opts").children[st.dr.desc?0:1].focus()}};
 $("ename").oninput=()=>{st.dr.name=$("ename").value.trim().slice(0,40)};
-$("wBack").onclick=()=>st.step?go({step:st.step-1}):st.dr.edit?go({view:"plan"}):go({view:"home"});
+$("wBack").onclick=()=>st.step?go({step:st.step-1}):st.dr.sid?go({view:"teach"}):st.dr.edit?go({view:"plan"}):go({view:"home"});
 $("wNext").onclick=()=>{if(!calc(st.dr).P){toast(st.dr.mode==="juz"?"اختر جزءًا واحدًا على الأقل.":"اختر سورة واحدة على الأقل.");return}
   if(st.step&&need(st.dr,calc(st.dr).P)>MAX){toast("المدة أطول من سنة. زد صفحات اليوم.");return}
   if(st.step<2)go({step:st.step+1});else finish()};
+/* خطة يضعها المعلم أو يعدلها: تُحفظ في القاعدة مباشرة */
+function saveFor(d,m,base){const keep=keeps(d),old=d.old,n=old&&!d.again&&!keep?stat(old).done:0,b=$("wNext");
+  const plan={...base,days:keep?old.days:m.days,done:keep?old.done:m.days.map(()=>false),made:keep?old.made:Date.now(),time:old?.time||"16:30"};
+  const save=async()=>{if(b.dataset.on)return;b.dataset.on=1;b.setAttribute("aria-disabled","true");const ok=await act("plan",{id:d.sid,plan,keep});delete b.dataset.on;b.removeAttribute("aria-disabled");if(!ok)return;
+    T.open.add(d.sid);go({view:"teach"});toast(`حُفظت خطة ${d.name}.`);[...$("tList").children].find(x=>x.dataset.id===d.sid)?.scrollIntoView({block:"center"})};
+  n?ask(`تبدأ خطة ${d.name} من جديد؟`,`غيّرت المحفوظ أو الأيام، فتُمسح علامات إنجازه السابقة (${daysT(n)}).`,"ابدأ من جديد",save):save()}
 function finish(){const d=st.dr,m=make(d),old=d.edit&&db.plans.find(p=>p.id===d.edit);
   const base={v:2,name:d.name,label:m.label,mode:d.mode,juz:d.juz,segs:d.segs.filter(s=>s[0]!=null&&s[1]!=null),ranges:m.ranges,sura:m.sura,P:m.P,D:m.D,R:m.R,halves:m.halves,desc:m.desc,by:d.by,ppd:d.ppd,start:startOf(d)};
-  const sig=p=>JSON.stringify([p.ranges,p.D,p.R,p.desc,p.by==="pages"?p.ppd:0]);
+  if(d.sid){saveFor(d,m,base);return}
   const save=p=>{if(old)db.plans[db.plans.indexOf(old)]=p;else db.plans.push(p);db.last=p.id;store();go({view:"plan",id:p.id,tab:"today"});push(p);if(!canSave)toast("هذا المتصفح لا يحفظ الخطة. انسخها من «الخيارات» قبل أن تغلق الصفحة.")};
   if(old&&!d.again&&sig(old)===sig(base)){save({...old,...base,id:old.id,days:old.days,done:old.done});return}
   const fresh=()=>save({...base,id:old?old.id:d.code?"c"+d.code:"p"+Date.now(),...(d.code?{code:d.code,base:old?.base||d.base||null}:{}),days:m.days,done:m.days.map(()=>false),made:Date.now(),time:old?.time||"16:30"});
@@ -677,26 +689,32 @@ $("sl").onclick=e=>{const b=e.target.closest("button");if(!b)return;const s=+b.d
   $("dSura").close();wiz()};
 
 /* ---------- الخطة ---------- */
+/* توزيع ما فات على الأيام الباقية */
+const roomOf=(p,s)=>s.on&&s.miss.some(k=>p.days[k].c)?span(s.t,p.D-1).filter(k=>!p.done[k]&&!p.days[k].mv).length:0;
+function spread(p){const s=stat(p),un=p.days.map((d,k)=>k).filter(k=>!p.done[k]&&!p.days[k].mv),seq=[];
+  un.forEach(k=>{const g=p.days[k].segs;g.forEach(([a,b])=>{const u=span(a,b);seq.push(...(p.desc?u.reverse():u))})});
+  const to=un.filter(k=>k>=s.t),nw=deal(seq,to.length,p.desc);
+  un.filter(k=>k<s.t).forEach(k=>p.days[k]={c:0,segs:[],mv:1});to.forEach((k,j)=>p.days[k]=nw[j]);return p}
 function plan(){const p=cur();if(!p){st.view="home";show();return}
   const s=stat(p);
   $("pName").innerHTML=`${esc(p.name||"خطتي")}<small>${esc(p.label)}${p.code?`، ${p.lost?"الرمز متوقف، اطلب رمزًا جديدًا من معلمك":p.dirty?"لم تصل معلمك بعد":"متصلة بمعلمك"}`:""}</small>`;
   $("delT").textContent=p.code?"خروج من هذا الجهاز":"حذف الخطة";$("delS").textContent=p.code?"خطتك تبقى محفوظة، وترجع لها برمزك":"تُحذف من هذا الجهاز مع علامات الإنجاز";
   ["today","list","tools"].forEach(t=>{const on=st.tab===t;$("t-"+t).setAttribute("aria-selected",on);$("t-"+t).tabIndex=on?0:-1;$({today:"pToday",list:"pList",tools:"pTools"}[t]).hidden=!on});
   const fin=s.done===s.total;let i=s.on&&!p.days[s.t].mv?s.t:s.next;
-  if(fin){$("today").innerHTML=`<p class="k">${daysT(s.total)}، ${pagesT(p.P*p.R)}</p><p class="w">أتممت خطة المراجعة كاملة</p><p class="s">تقبل الله منك وثبّت حفظك.</p><button class="btn full" type="button" data-new>ابدأ خطة جديدة</button>`}
+  if(fin){$("today").innerHTML=`<p class="k">${daysT(s.total)}، ${pagesT(p.P*p.R)}</p><p class="w">أتممت خطة المراجعة كاملة</p><p class="s">تقبل الله منك وثبّت حفظك.${p.code?" معلمك يضع لك الخطة القادمة.":""}</p>${p.code?"":`<button class="btn full" type="button" data-new>ابدأ خطة جديدة</button>`}`}
   else{const x=txt(p,i),dt=dateOf(p,i),d=p.done[i],nx=d?s.next:null,y=nx!=null?txt(p,nx):null;
     const k=s.t!==null&&s.t<0?`تبدأ خطتك ${fmt(dt)}`:s.on&&i===s.t?`اليوم ${N(i+1)} من ${N(p.D)}، ${fmt(dt)}`:`وردك التالي، اليوم ${N(i+1)} من ${N(p.D)}`;
     $("today").innerHTML=`<p class="k">${k}</p>${(x.l||[x.t]).map(l=>`<p class="w">${l}</p>`).join("")}<p class="s">${x.s}${x.a?`، ${x.a}`:""}</p><button class="btn full ${d?"did":""}" type="button" data-t="${i}">${d?`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>أنجزته، اضغط للتراجع`:"أنجزت الورد"}</button>${y?`<p class="nx">التالي: ${y.t}${y.s?`، ${y.s}`:""}</p>`:""}`}
-  const room=s.on?span(s.t,p.D-1).filter(k=>!p.done[k]&&!p.days[k].mv).length:0,mw=s.miss.filter(k=>p.days[k].c);
+  const room=p.code?0:roomOf(p,s);
   $("miss").hidden=!s.miss.length||fin||!s.on;
-  if(!$("miss").hidden)$("miss").innerHTML=`<h3>فاتك ورد ${daysT(s.miss.length)}</h3><p class="muted">علّم ما راجعته منها في الجدول${room&&mw.length?"، أو وزّع الباقي على أيامك القادمة":""}.</p><div>${room&&mw.length?`<button class="btn alt" type="button" data-re>وزّع الباقي على ${daysT(room)}</button>`:""}<button class="btn alt" type="button" data-list>افتح الجدول</button></div>`;
+  if(!$("miss").hidden)$("miss").innerHTML=`<h3>فاتك ورد ${daysT(s.miss.length)}</h3><p class="muted">علّم ما راجعته منها في الجدول${room?"، أو وزّع الباقي على أيامك القادمة":""}.</p><div>${room?`<button class="btn alt" type="button" data-re>وزّع الباقي على ${daysT(room)}</button>`:""}<button class="btn alt" type="button" data-list>افتح الجدول</button></div>`;
   $("cT").textContent=`أنجزت ${N(s.done)} من ${N(s.total)}`;
   $("cells").className="cells"+(p.D>35?" many":"");const age=Date.now()-hit.t,hot=k=>k===hit.i&&age<700&&p.done[k];$("cells").innerHTML=p.days.map((d,k)=>`<i class="${d.mv?"v":p.done[k]?"d":s.miss.includes(k)?"m":""}${k===s.t?" n":""}${hot(k)?" pop":""}"${hot(k)?` style="animation-delay:-${age}ms"`:""}>${N(k+1)}</i>`).join("");
   const left=s.total-s.done-s.miss.length;
   $("tally").innerHTML=[["d","أنجزت",s.done],["m","فاتك",s.miss.length],["","باقي",left]].filter(x=>x[2]).map(x=>`<span class="${x[0]}">${x[1]} ${daysT(x[2])}</span>`).join("");
   $("list").innerHTML=p.days.map((d,k)=>{const x=txt(p,k),h=`<b>اليوم ${N(k+1)}${p.start?`، ${fmt(dateOf(p,k))}`:""}</b>`;
     return d.mv?`<li><label class="mv" style="display:block"><b>${h}</b><span>${x.t}</span></label></li>`:`<li class="${p.done[k]?"done":""} ${k===s.t?"now":""}"><label><input type="checkbox" data-i="${k}" ${p.done[k]?"checked":""}><div>${h}<strong>${x.t}</strong><span>${[x.s,x.a].filter(Boolean).join("، ")}</span></div></label></li>`}).join("");
-  $("editS").textContent=`${p.label}، ${daysT(p.D)}`;
+  $("edit").hidden=!!p.code;$("editS").textContent=`${p.label}، ${daysT(p.D)}`;
   if(document.activeElement!==$("rtime"))$("rtime").value=p.time||"16:30";
   links(p,s)}
 const move2=c=>{c.classList.remove("shine");void c.offsetWidth;c.classList.add("shine")};
@@ -708,10 +726,7 @@ $("today").onclick=e=>{const b=e.target.closest("button");if(!b)return;if("new" 
   $("today").querySelector("button")?.focus()};
 $("list").onchange=e=>{const i=+e.target.dataset.i;mark(i,e.target.checked);$("list").querySelector(`[data-i="${i}"]`)?.focus()};
 $("miss").onclick=e=>{const b=e.target.closest("button");if(!b)return;if("list" in b.dataset){st.tab="list";plan();$("list").querySelector(".now")?.scrollIntoView({block:"center"});return}
-  const p=cur(),was=JSON.stringify(p),s=stat(p),un=p.days.map((d,k)=>k).filter(k=>!p.done[k]&&!p.days[k].mv),seq=[];
-  un.forEach(k=>{const g=p.days[k].segs;g.forEach(([a,b])=>{const u=span(a,b);seq.push(...(p.desc?u.reverse():u))})});
-  const to=un.filter(k=>k>=s.t),nw=deal(seq,to.length,p.desc);
-  un.filter(k=>k<s.t).forEach(k=>p.days[k]={c:0,segs:[],mv:1});to.forEach((k,j)=>p.days[k]=nw[j]);
+  const p=cur(),was=JSON.stringify(p);spread(p);
   touch(p);plan();toast("وزّعنا الباقي على أيامك القادمة.",()=>{const o={...JSON.parse(was),base:byId(p.id)?.base};put(o);push(o);plan()})};
 $("pHome").onclick=()=>go({view:"home",add:false});
 function toDraft(p){return{name:p.name,mode:p.mode,juz:[...p.juz],segs:p.segs.map(s=>[...s]),by:p.by||"days",ppd:p.ppd||3,days:p.D,rounds:p.R,sk:p.start?"date":"today",date:p.start,desc:p.desc,edit:p.id,code:p.code,base:p.base}}
@@ -790,9 +805,9 @@ const rnd=()=>{let c;do c=String(100+Math.floor(Math.random()*900));while(fake.s
 /* كل طلب من صفحة المعلم يمر باليوزر، والقاعدة تتحقق منه وترجع قائمة طلابه */
 const be=async(act,arg={})=>{if(API){const r=await rpc("teacher_do",{p_user:me||"",p_act:act,p_arg:arg});if(r.error)throw new Error(r.error);return r.students}
   fake??=sample();const x=fake.find(f=>f.id===arg.id);
-  if(act==="add")arg.names.forEach((name,i)=>fake.push({id:"n"+Date.now()+i,name,code:rnd(),plan:null}));if(act==="name")x.name=arg.name;if(act==="code")x.code=rnd();if(act==="del")fake=fake.filter(f=>f!==x);
+  if(act==="add")arg.names.forEach((name,i)=>fake.push({id:"n"+Date.now()+i,name,code:rnd(),plan:null}));if(act==="plan"){x.plan=arg.plan;x.plan_at=new Date().toISOString()}if(act==="name")x.name=arg.name;if(act==="code")x.code=rnd();if(act==="del")fake=fake.filter(f=>f!==x);
   return fake.map(f=>({...f}))};
-const ERR={wait:"محاولات كثيرة. حاول بعد ربع ساعة.",bad_user:"اسم المستخدم غير صحيح.",weak:"اسم المستخدم ٦ خانات أو أكثر، وفيه رقم واحد على الأقل.",claimed:"تم تعيين المعلم من قبل. ادخل باسم المستخدم نفسه.",taken:"اسم المستخدم هذا محجوز.",too_many:"الحد ٢٠٠ طالب."},errT=e=>ERR[e.message]||"تعذر الاتصال. تأكد من الإنترنت ثم حاول.";
+const ERR={wait:"محاولات كثيرة. حاول بعد ربع ساعة.",bad_user:"اسم المستخدم غير صحيح.",weak:"اسم المستخدم ٦ خانات أو أكثر، وفيه رقم واحد على الأقل.",claimed:"تم تعيين المعلم من قبل. ادخل باسم المستخدم نفسه.",taken:"اسم المستخدم هذا محجوز.",too_many:"الحد ٢٠٠ طالب.",changed:"علّم الطالب على خطته الآن. حدّث القائمة ثم أعد."},errT=e=>ERR[e.message]||"تعذر الاتصال. تأكد من الإنترنت ثم حاول.";
 function rate(r){const p=clean(r.plan);if(!p)return{k:"none",o:3,t:"بدون خطة"};const s=stat(p),on=s.on&&!p.days[s.t].mv,did=on&&p.done[s.t],x={p,s,on,did,m:s.miss.length};
   if(s.done===s.total)return{...x,k:"fin",o:5,t:"أتم الخطة"};if(x.m)return{...x,k:"late",o:0,t:`فاته ${daysT(x.m)}`};
   if(s.t!==null&&s.t<0)return{...x,k:"soon",o:4,t:`تبدأ ${fmt(dateOf(p,0))}`};return did?{...x,k:"did",o:2,t:"أنجز اليوم"}:{...x,k:"left",o:1,t:"باقي ورد اليوم"}}
@@ -812,14 +827,18 @@ function teach(){$("tDate").textContent=fmt(today());$("tOut").hidden=!T.me;$("t
   $("tFil").innerHTML=[["all","الكل"],["left","باقي اليوم"],["late","متأخر"],["none","بدون خطة"]].filter(([k])=>k==="all"||F[k].length).map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${T.fil===k}">${t} ${N(F[k].length)}</button>`).join("");
   $("tList").innerHTML=F[T.fil].map(x=>{const c=/^\d{3}$/.test(x.code)?x.code:"000",nm=esc(x.name),i=x.p?(x.on?x.s.t:x.s.next):null,w=i!=null?txt(x.p,i):null;
     const hello=`السلام عليكم يا ${x.name}، هذا رابط خطة مراجعتك:\n${link(c)}\nورمزك: ${c}`,nudge=`السلام عليكم يا ${x.name}، ${x.k==="late"?`فاتك ورد ${daysT(x.m)} من خطة المراجعة`:"باقي عليك ورد اليوم"}${w?`. وردك: ${w.t}${w.s?` (${w.s})`:""}`:""}.\n${link(c)}`;
-    return`<details class="stu k-${x.k}" data-id="${esc(x.id)}" ${T.open.has(x.id)?"open":""}><summary><b>${nm}</b><em>${x.t}</em><span>${x.p?`${x.p.label}، ${N(x.s.done)} من ${N(x.s.total)}`:x.seen_at?"دخل ولم ينشئ خطته":"لم يدخل برمزه بعد"}</span>${x.p?`<div class="bar"><i style="width:${x.s.done/x.s.total*100}%"></i></div>`:""}</summary>
+    return`<details class="stu k-${x.k}" data-id="${esc(x.id)}" ${T.open.has(x.id)?"open":""}><summary><b>${nm}</b><em>${x.t}</em><span>${x.p?`${x.p.label}، ${N(x.s.done)} من ${N(x.s.total)}`:"لم تضع خطته بعد"}</span>${x.p?`<div class="bar"><i style="width:${x.s.done/x.s.total*100}%"></i></div>`:""}</summary>
     <div class="in">${w&&x.k!=="fin"?`<p><strong>${x.on?"ورد اليوم":"الورد التالي"}:</strong> ${w.t}${w.s?`، ${w.s}`:""}</p>`:""}<p class="muted">آخر دخول: ${ago(x.seen_at)}</p>
     ${x.p?`<div class="cells ${x.p.D>35?"many":""}" aria-hidden="true">${x.p.days.map((d,k)=>`<i class="${d.mv?"v":x.p.done[k]?"d":x.s.miss.includes(k)?"m":""}${k===x.s.t?" n":""}">${N(k+1)}</i>`).join("")}</div>`:""}
     <div class="codeline"><span>الرمز</span><strong dir="ltr">${N0(c)}</strong></div>
-    <div class="two">${x.k==="late"||x.k==="left"?`<a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(nudge)}">ذكّره بواتساب</a>`:""}<a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(hello)}">أرسل له الرابط</a><button class="btn alt" type="button" data-a="name">تغيير الاسم</button><button class="btn alt" type="button" data-a="code">رمز جديد</button><button class="btn warn" type="button" data-a="del">حذف الطالب</button></div></div></details>`}).join("")||`<p class="card">أضف أسماء طلابك، ويطلع لكل طالب رمز ترسله له بواتساب.</p>`}
+    <button class="btn full" type="button" data-a="plan">${x.k==="fin"?"ضع خطة جديدة":x.p?"عدّل خطته":"ضع خطته"}</button>
+    <div class="two" style="margin-top:8px">${x.p&&roomOf(x.p,x.s)?`<button class="btn alt" type="button" data-a="spread">وزّع ما فاته</button>`:""}${x.k==="late"||x.k==="left"?`<a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(nudge)}">ذكّره بواتساب</a>`:""}<a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(hello)}">أرسل له الرابط</a><button class="btn alt" type="button" data-a="name">تغيير الاسم</button><button class="btn alt" type="button" data-a="code">رمز جديد</button><button class="btn warn" type="button" data-a="del">حذف الطالب</button></div></div></details>`}).join("")||`<p class="card">أضف أسماء طلابك، ثم ضع خطة كل طالب وأرسل له رمزه بواتساب.</p>`}
 $("tList").addEventListener("toggle",e=>{const d=e.target;if(d.dataset?.id)d.open?T.open.add(d.dataset.id):T.open.delete(d.dataset.id)},true);
 const act=async(a,arg,ok)=>{try{await load(a,arg);if(ok)toast(ok);return true}catch(e){toast(errT(e));return false}};
 $("tList").onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;const id=b.closest("details").dataset.id,x=T.rows.find(r=>r.id===id);
+  const p=clean(x.plan);
+  if(b.dataset.a==="plan"){const fin=p&&stat(p).done===stat(p).total;go({view:"wiz",step:0,dr:p?{...toDraft(p),name:x.name,edit:null,code:null,sid:id,old:p,...(fin?{again:true,sk:"today",date:""}:{})}:{...blank(x.name),sid:id}})}
+  if(b.dataset.a==="spread"){const n=roomOf(p,stat(p));if(n)ask(`توزّع ما فات ${x.name}؟`,`يتوزع الباقي على أيامه القادمة (${daysT(n)})، وتبقى علامات إنجازه.`,"وزّع",()=>act("plan",{id,plan:spread(p),base:x.plan_at},"وزّعنا ما فاته على أيامه القادمة."))}
   if(b.dataset.a==="name"){T.edit=id;$("dnT").textContent="تغيير الاسم";$("nname").value=x.name;$("dName").showModal()}
   if(b.dataset.a==="code")ask(`رمز جديد لـ${x.name}؟`,"الرمز الحالي يتوقف، ويحتاج الطالب الرمز الجديد ليرجع إلى خطته.","أنشئ رمزًا",()=>act("code",{id},"تغيّر الرمز. أرسله للطالب."));
   if(b.dataset.a==="del")ask(`حذف ${x.name}؟`,"تُحذف خطته وعلاماته من المتابعة، ولا يمكن استرجاعها.","احذف",()=>act("del",{id},"حُذف الطالب."))};
